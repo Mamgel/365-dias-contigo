@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>365 Días Contigo — Nuestro Primer Aniversario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Fondo de estrellas y luciérnagas interactivas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="top-bar"></header>
+
+  <main id="app">
+
+    <!-- PANTALLA 0: PORTADA -->
+    <section class="screen active" id="screen-0">
+      <div class="hero-content">
+        <p class="eyebrow" id="displayDate">6 DE DICIEMBRE • 1 AÑO JUNTOS</p>
+        <h1 class="main-title">365 Días Contigo</h1>
+        <p class="subtitle"><span id="displayPartnerName" class="highlight-gold">Mi Amor</span></p>
+        <p class="intro-text">
+          Un pequeño universo nocturno creado solo para ti, donde cada estrella guarda un instante de nuestra historia.
+        </p>
+        <button class="primary-btn" onclick="goToScreen(1)">
+          <span>Comenzar nuestro viaje</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 1: ROLLO FOTOGRÁFICO DE NUESTRA HISTORIA -->
+    <section class="screen" id="screen-1">
+      <div class="section-header">
+        <span class="step-tag">CAPÍTULO I</span>
+        <h2>Nuestra Historia</h2>
+        <p>Toca cada fotograma para iluminar nuestros recuerdos hasta hoy</p>
+      </div>
+
+      <!-- Cinta fotográfica 35mm con perforaciones limpias en ambos lados -->
+      <div class="film-roll-wrapper">
+        <div class="film-strip" id="timelineContainer">
+
+          <!-- FOTOGRAMA 1 + HISTORIA 1 -->
+          <article class="film-segment unlocked" data-index="0" onclick="unlockCard(0)">
+            <div class="film-frame">
+              <img src="foto1.jpeg" alt="El día que todo comenzó"/>
+              <div class="frame-sheen"></div>
+            </div>
+
+            <div class="film-story-block">
+              <div class="card-top">
+                <span class="star-badge">✦ 01</span>
+                <h3>El día que todo comenzó</h3>
+              </div>
+              <p class="memory-desc" id="memDesc0">
+                No sabíamos todo lo que nos esperaba, incluso por poco y no nos vemos, pero desde que te ví quedé impactado por tu belleza.
+              </p>
+              <button class="secret-toggle" onclick="event.stopPropagation(); toggleSecret(0)">
+                <span>✨ Ver recuerdo secreto</span>
+              </button>
+              <div class="secret-box" id="secret-0">
+                "Aún recuerdo lo felíz que llegué a mi casa al saber que el interés era mutuo."
+              </div>
+            </div>
+          </article>
+
+          <!-- FOTOGRAMA 2 + HISTORIA 2 -->
+          <article class="film-segment" data-index="1" onclick="unlockCard(1)">
+            <div class="film-frame">
+              <img src="foto2.jpg" alt="Nuestras risas y complicidad"/>
+              <div class="frame-sheen"></div>
+            </div>
+
+            <div class="film-story-block">
+              <div class="card-top">
+                <span class="star-badge">✦ 02</span>
+                <h3>Nuestra primera cita</h3>
+              </div>
+              <p class="memory-desc" id="memDesc1">
+                Las charlas interminables por chat, y la química instantánea que me dió la tranquilidad de saber que contigo siempre puedo ser yo mismo.
+              </p>
+              <button class="secret-toggle" onclick="event.stopPropagation(); toggleSecret(1)">
+                <span>✨ Ver recuerdo secreto</span>
+              </button>
+              <div class="secret-box" id="secret-1">
+                "Contigo hasta los momentos más simples se convierten en mi lugar favorito del mundo."
+              </div>
+            </div>
+          </article>
+
+          <!-- FOTOGRAMA 3 + HISTORIA 3 -->
+          <article class="film-segment" data-index="2" onclick="unlockCard(2)">
+            <div class="film-frame">
+              <img src="foto3.jpeg" alt="Creciendo lado a lado"/>
+              <div class="frame-sheen"></div>
+            </div>
+
+            <div class="film-story-block">
+              <div class="card-top">
+                <span class="star-badge">✦ 03</span>
+                <h3>Creciendo lado a lado</h3>
+              </div>
+              <p class="memory-desc" id="memDesc2">
+                La primera vez que estuvimos juntos en casa de mi mamá.
+              </p>
+              <button class="secret-toggle" onclick="event.stopPropagation(); toggleSecret(2)">
+                <span>✨ Ver recuerdo secreto</span>
+              </button>
+              <div class="secret-box" id="secret-2">
+                "Gracias por ser mi equipo, mi calma y mi mejor compañía en cada paso."
+              </div>
+            </div>
+          </article>
+
+          <!-- FOTOGRAMA 4 + HISTORIA 4 -->
+          <article class="film-segment" data-index="3" onclick="unlockCard(3)">
+            <div class="film-frame">
+              <img src="foto4.jpeg" alt="Hoy: 1 Año de Nosotros"/>
+              <div class="frame-sheen"></div>
+            </div>
+
+            <div class="film-story-block">
+              <div class="card-top">
+                <span class="star-badge">✦ 04</span>
+                <h3>Hoy: 1 Año de Nosotros</h3>
+              </div>
+              <p class="memory-desc" id="memDesc3">
+                365 días después, miro atrás y confirmo que haber coincidido ha sido lo más bonito.
+              </p>
+              <button class="secret-toggle" onclick="event.stopPropagation(); toggleSecret(3)">
+                <span>✨ Ver recuerdo secreto</span>
+              </button>
+              <div class="secret-box" id="secret-3">
+                "Feliz primer aniversario, mi vida. Esto apenas es el comienzo."
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="secondary-btn" onclick="goToScreen(0)">Atrás</button>
+        <button class="primary-btn" onclick="goToScreen(2)">
+          <span>Jardín Nocturno</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: JARDÍN NOCTURNO Y ORQUÍDEA ANIMADA -->
+    <section class="screen" id="screen-2">
+      <div class="section-header compact">
+        <span class="step-tag">CAPÍTULO II</span>
+        <h2>Tu Orquídea Eterna</h2>
+        <p class="hint-text">Toca los pétalos de la orquídea para hacerla brillar</p>
+      </div>
+
+      <div class="garden-stage" id="gardenStage">
+        <svg id="orchidSvg" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="auraGlow" cx="50%" cy="38%" r="48%">
+              <stop offset="0%" stop-color="#facc15" stop-opacity="0.32" />
+              <stop offset="45%" stop-color="#a855f7" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#04080a" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#064e3b" />
+              <stop offset="55%" stop-color="#0d9488" />
+              <stop offset="100%" stop-color="#4ade80" />
+            </linearGradient>
+
+            <linearGradient id="leafDark" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#042f2e" />
+              <stop offset="60%" stop-color="#0f766e" />
+              <stop offset="100%" stop-color="#2dd4bf" />
+            </linearGradient>
+
+            <linearGradient id="leafBright" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#065f46" />
+              <stop offset="65%" stop-color="#16a34a" />
+              <stop offset="100%" stop-color="#86efac" />
+            </linearGradient>
+
+            <linearGradient id="petalOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="45%" stop-color="#f5d0fe" />
+              <stop offset="100%" stop-color="#c084fc" />
+            </linearGradient>
+
+            <linearGradient id="petalInner" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#fae8ff" />
+              <stop offset="100%" stop-color="#d8b4fe" />
+            </linearGradient>
+
+            <radialGradient id="lipGrad" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="55%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#9333ea" />
+            </radialGradient>
+
+            <filter id="softBloom" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <circle id="orchidAura" cx="200" cy="185" r="165" fill="url(#auraGlow)" />
+
+          <g class="foliage-back">
+            <path d="M95,430 Q75,280 58,150 Q78,275 104,430 Z" fill="url(#leafBright)" opacity="0.85" />
+            <path d="M110,430 Q82,310 42,225 Q88,305 118,430 Z" fill="url(#leafBright)" opacity="0.7" />
+            <path d="M305,430 Q328,295 348,175 Q324,295 296,430 Z" fill="url(#leafBright)" opacity="0.85" />
+            <path d="M292,430 Q322,320 358,245 Q316,320 284,430 Z" fill="url(#leafBright)" opacity="0.7" />
+
+            <path d="M195,430 C135,415 95,365 118,325 C140,295 182,350 198,430 Z" fill="url(#leafDark)" />
+            <path d="M205,430 C265,415 305,365 282,325 C260,295 218,350 202,430 Z" fill="url(#leafDark)" />
+            <path d="M198,430 C155,390 132,330 156,292 C176,265 196,335 200,430 Z" fill="url(#leafBright)" opacity="0.9" />
+            <path d="M202,430 C245,390 268,330 244,292 C224,265 204,335 200,430 Z" fill="url(#leafBright)" opacity="0.9" />
+
+            <path d="M135,430 Q120,385 105,368 Q126,385 142,430 Z" fill="#4ade80" opacity="0.75" />
+            <path d="M265,430 Q280,385 295,368 Q274,385 258,430 Z" fill="#4ade80" opacity="0.75" />
+          </g>
+
+          <g id="orchidPlant" class="sway-plant">
+            <path d="M200,430 C198,350 186,285 200,210 C208,168 202,135 198,110"
+                  fill="none" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M194,265 C165,245 142,225 128,198"
+                  fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round" />
+            <path d="M201,235 C232,215 256,195 272,170"
+                  fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round" />
+
+            <g transform="translate(198, 102)">
+              <ellipse cx="0" cy="0" rx="8" ry="13" fill="url(#petalOuter)" filter="url(#softBloom)" />
+              <path d="M-4,8 Q0,-6 4,8" fill="none" stroke="#86efac" stroke-width="2" />
+            </g>
+
+            <!-- FLOR SECUNDARIA IZQUIERDA -->
+            <g class="orchid-flower" transform="translate(126, 195) scale(0.76) rotate(-14)">
+              <path d="M0,0 C-14,-35 -10,-62 0,-72 C10,-62 14,-35 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-36,12 -58,34 -52,48 C-38,52 -16,30 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C36,12 58,34 52,48 C38,52 16,30 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-32,-28 -68,-22 -72,4 C-68,26 -30,22 0,0 Z" fill="url(#petalInner)" />
+              <path d="M0,0 C32,-28 68,-22 72,4 C68,26 30,22 0,0 Z" fill="url(#petalInner)" />
+              <path d="M-12,4 C-18,22 -10,38 0,42 C10,38 18,22 12,4 C6,-2 -6,-2 -12,4 Z" fill="url(#lipGrad)" />
+              <circle cx="0" cy="6" r="5" fill="#fef08a" filter="url(#softBloom)" />
+            </g>
+
+            <!-- FLOR SECUNDARIA DERECHA -->
+            <g class="orchid-flower" transform="translate(274, 168) scale(0.8) rotate(16)">
+              <path d="M0,0 C-14,-35 -10,-62 0,-72 C10,-62 14,-35 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-36,12 -58,34 -52,48 C-38,52 -16,30 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C36,12 58,34 52,48 C38,52 16,30 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-32,-28 -68,-22 -72,4 C-68,26 -30,22 0,0 Z" fill="url(#petalInner)" />
+              <path d="M0,0 C32,-28 68,-22 72,4 C68,26 30,22 0,0 Z" fill="url(#petalInner)" />
+              <path d="M-12,4 C-18,22 -10,38 0,42 C10,38 18,22 12,4 C6,-2 -6,-2 -12,4 Z" fill="url(#lipGrad)" />
+              <circle cx="0" cy="6" r="5" fill="#fef08a" filter="url(#softBloom)" />
+            </g>
+
+            <!-- FLOR PRINCIPAL CENTRAL -->
+            <g class="orchid-flower main-bloom" transform="translate(200, 168) scale(1.08)">
+              <path d="M0,0 C-16,-38 -12,-68 0,-78 C12,-68 16,-38 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-38,14 -62,38 -56,52 C-40,56 -18,32 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C38,14 62,38 56,52 C40,56 18,32 0,0 Z" fill="url(#petalOuter)" />
+              <path d="M0,0 C-36,-32 -76,-24 -80,5 C-76,30 -34,25 0,0 Z" fill="url(#petalInner)" />
+              <path d="M0,0 C36,-32 76,-24 80,5 C76,30 34,25 0,0 Z" fill="url(#petalInner)" />
+              <path d="M-8,-2 Q-38,-10 -64,-2 M8,-2 Q38,-10 64,-2" stroke="#d8b4fe" stroke-width="1" fill="none" opacity="0.6" />
+              <path d="M-14,4 C-22,25 -12,44 0,48 C12,44 22,25 14,4 C7,-3 -7,-3 -14,4 Z" fill="url(#lipGrad)" />
+              <path d="M-7,12 C-10,24 -4,34 0,36 C4,34 10,24 7,12 Z" fill="#fef08a" opacity="0.85" />
+              <circle cx="0" cy="6" r="6" fill="#ffffff" filter="url(#softBloom)" />
+            </g>
+          </g>
+        </svg>
+
+        <div class="cinematic-caption" id="orchidCaption">
+          UNA ORQUÍDEA ETERNA PARA CELEBRAR NUESTRO PRIMER AÑO
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="secondary-btn" onclick="goToScreen(1)">Atrás</button>
+        <button class="primary-btn" onclick="goToScreen(3)">
+          <span>Nuestras Promesas</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: CIELO DE PROMESAS Y CARTA FINAL -->
+    <section class="screen" id="screen-3">
+      <div class="section-header">
+        <span class="step-tag">CAPÍTULO III</span>
+        <h2>Para Nuestro Segundo Año</h2>
+        <p>Este es un compromiso de ambos, para construir un futuro</p>
+      </div>
+
+      <div class="promises-grid">
+        <button class="promise-orb" onclick="revealPromise(0, this)">
+          <span class="orb-label">Promesa I</span>
+        </button>
+        <button class="promise-orb" onclick="revealPromise(1, this)">
+          <span class="orb-label">Promesa II</span>
+        </button>
+        <button class="promise-orb" onclick="revealPromise(2, this)">
+          <span class="orb-label">Promesa III</span>
+        </button>
+        <button class="promise-orb" onclick="revealPromise(3, this)">
+          <span class="orb-label">Promesa IV</span>
+        </button>
+      </div>
+
+      <div class="promise-display" id="promiseDisplay">
+        Toca cada promesa para leer lo que deseo construir contigo...
+      </div>
+
+      <div class="final-letter-card">
+        <h3 class="letter-title">Para ti, en nuestro primer aniversario</h3>
+        <p class="letter-body" id="displayLetter">
+          Dicen que las orquídeas son flores especiales porque requieren cuidado, paciencia y cariño para florecer con toda su belleza. Así siento nuestro amor: único, fuerte y cada día más luminoso. Gracias por estos primeros 365 días de risas, abrazos, aprendizaje y complicidad. Te amo hoy y en cada año que venga.
+        </p>
+        <p class="letter-sign">— Con todo mi amor, <span id="displaySenderName">Tu Papoi</span></p>
+      </div>
+
+      <div class="wish-action">
+        <button class="wish-btn" onclick="triggerShootingStars()">
+          Pedir un deseo
+        </button>
+      </div>
+
+      <div class="nav-footer">
+        <button class="secondary-btn" onclick="goToScreen(2)">Volver al Jardín</button>
+        <button class="secondary-btn" onclick="goToScreen(0)">Inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="bgMusic" src="Music.mp3" autoplay loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
